@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>The Musics</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+:root{--bg:#000;--card:#151515;--y:#ffd600;--dim:#9e9e9e;--line:#2a2a2a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px}
+h1{margin:0;color:var(--y);font-size:28px;font-weight:900;display:flex;align-items:center;gap:10px}
+.add{background:var(--y);color:#000;border:0;border-radius:20px;padding:9px 16px;font-weight:700;font-size:14px}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;color:var(--dim);padding:12px;font-size:15px;font-weight:600;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--y);border-color:var(--y)}
+main{flex:1;overflow-y:auto;padding:12px 16px}
+input[type=text]{width:100%;background:#0d0d0d;border:1px solid #333;border-radius:12px;color:#fff;padding:12px;font-size:15px;margin-bottom:10px}
+input[type=text]:focus{outline:none;border-color:var(--y)}
+.shuf{width:100%;background:var(--y);color:#000;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:8px;padding:11px 4px;border-bottom:1px solid #111}
+.row .t{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.act .t{color:var(--y)}
+.row .x{background:none;border:0;color:var(--dim);font-size:20px;padding:4px 8px}
+.empty{color:var(--dim);text-align:center;padding:40px 20px;line-height:1.5}
+.hero{background:var(--y);color:#000;border-radius:20px;padding:20px;margin-bottom:12px}
+.hero small{font-weight:700;font-size:12px;letter-spacing:.5px}
+.hero b{display:block;font-size:46px;font-weight:900}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.box{background:var(--card);border-radius:16px;padding:14px}
+.box small{color:var(--dim);font-size:12px}
+.box b{display:block;color:var(--y);font-size:20px;margin-top:2px}
+h2{color:var(--y);font-size:22px;margin:6px 0 10px;font-weight:900}
+.top{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
+.top .h{display:flex;align-items:center;gap:10px}
+.top .n{color:var(--y);font-size:26px;font-weight:900;width:30px}
+.top .m{flex:1;min-width:0}
+.top .m div:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .m div:last-child{color:var(--dim);font-size:12px}
+.top .c{color:var(--y);font-weight:700}
+.bar{height:4px;background:#2a2a2a;border-radius:2px;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--y);border-radius:2px}
+#player{background:var(--card);padding:10px 14px 12px;border-top:1px solid var(--line);display:none}
+#player .ti{color:var(--y);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+#seek{width:100%;accent-color:var(--y);margin:2px 0 6px}
+.ctl{display:flex;align-items:center;justify-content:space-between}
+.ctl button{background:none;border:0;color:#fff;font-size:22px;padding:8px 12px}
+.ctl .pp{background:var(--y);color:#000;border-radius:50%;width:52px;height:52px;padding:0;font-size:22px}
+.ctl .on{color:var(--y)}
+.ctl .sl{font-size:13px;font-weight:700;color:var(--y)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#ffd600"/><path d="M11 29v-5a13 13 0 0 1 26 0v5" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="27" width="7" height="13" rx="3" fill="#000"/><rect x="33" y="27" width="7" height="13" rx="3" fill="#000"/><rect x="18.5" y="26" width="3" height="10" rx="1.5" fill="#000"/><rect x="22.5" y="20" width="3" height="16" rx="1.5" fill="#000"/><rect x="26.5" y="24" width="3" height="12" rx="1.5" fill="#000"/></svg>The Musics</h1><button class="add" id="addBtn">+ Add songs</button></header>
+  <div class="tabs"><button id="t0" class="on">Songs</button><button id="t1">My Stats</button></div>
+  <main id="main"></main>
+  <div id="player">
+    <div class="ti" id="ptitle"></div>
+    <input type="range" id="seek" min="0" max="100" value="0" step="1">
+    <div class="ctl">
+      <button id="bShuf" aria-label="Shuffle">🔀</button>
+      <button id="bPrev" aria-label="Previous">⏮</button>
+      <button id="bPlay" class="pp" aria-label="Play or pause">▶</button>
+      <button id="bNext" aria-label="Next">⏭</button>
+      <button id="bSleep" class="sl" aria-label="Sleep timer">😴 Off</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="file" accept="audio/*" multiple hidden>
+<audio id="audio" preload="auto"></audio>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let stats = LS.get("beatlog", {songs:{}, days:{}});
+
+/* ---------- song storage (IndexedDB keeps your songs between visits) ---------- */
+const dbp = new Promise((res, rej) => {
+  try {
+    const r = indexedDB.open("beatlog", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("songs", {keyPath:"id"});
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  } catch(e){ rej(e); }
+});
+async function tx(mode, fn){
+  const d = await dbp;
+  return new Promise((res, rej) => {
+    const t = d.transaction("songs", mode);
+    const r = fn(t.objectStore("songs"));
+    t.oncomplete = () => res(r && r.result);
+    t.onerror = () => rej(t.error);
+  });
+}
+
+let songs = [], shown = [], queue = [], qi = -1, cur = null;
+let shuffle = false, url = null, acc = 0, counted = false, tick = 0, tab = 0, query = "";
+let sleepMin = 0, sleepTimer = null;
+const audio = $("#audio");
+const dayKey = () => new Date().toLocaleDateString("en-CA");
+const sortSongs = () => songs.sort((a,b) => a.title.localeCompare(b.title));
+
+/* ---------- playback ---------- */
+function load(){
+  const s = queue[qi]; if(!s) return;
+  if(url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(s.blob);
+  audio.src = url; cur = s.id; acc = 0; counted = false;
+  $("#player").style.display = "block"; $("#ptitle").textContent = s.title;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({title: s.title, artist: "BeatLog"});
+  } catch(e){}
+  renderList();
+}
+function play(list, i){ queue = list; qi = i; load(); audio.play().catch(()=>{}); }
+function next(){ if(!queue.length) return; qi = shuffle ? Math.floor(Math.random()*queue.length) : (qi+1) % queue.length; load(); audio.play().catch(()=>{}); }
+function prev(){ if(!queue.length) return; if(audio.currentTime > 3){ audio.currentTime = 0; return; } qi = (qi-1+queue.length) % queue.length; load(); audio.play().catch(()=>{}); }
+audio.onended = next;
+audio.onplay = audio.onpause = () => { $("#bPlay").textContent = audio.paused ? "▶" : "⏸"; };
+$("#bPlay").onclick = () => { if(!queue.length) return; audio.paused ? audio.play() : audio.pause(); };
+$("#bNext").onclick = next; $("#bPrev").onclick = prev;
+$("#bShuf").onclick = () => { shuffle = !shuffle; $("#bShuf").className = shuffle ? "on" : ""; };
+$("#bShuf").className = "";
+$("#seek").oninput = e => { if(audio.duration) audio.currentTime = e.target.value; };
+
+/* sleep timer: Off -> 15 -> 30 -> 60 -> Off */
+$("#bSleep").onclick = () => {
+  sleepMin = ({0:15, 15:30, 30:60, 60:0})[sleepMin];
+  clearTimeout(sleepTimer);
+  if(sleepMin) sleepTimer = setTimeout(() => { audio.pause(); sleepMin = 0; $("#bSleep").textContent = "😴 Off"; }, sleepMin*60000);
+  $("#bSleep").textContent = sleepMin ? "😴 " + sleepMin + "m" : "😴 Off";
+};
+
+/* lock-screen / notification controls */
+try {
+  const m = navigator.mediaSession;
+  m.setActionHandler("play", () => audio.play());
+  m.setActionHandler("pause", () => audio.pause());
+  m.setActionHandler("nexttrack", next);
+  m.setActionHandler("previoustrack", prev);
+} catch(e){}
+
+/* ---------- listening tracker: counts every real second of playback ---------- */
+setInterval(() => {
+  const s = songs.find(x => x.id === cur);
+  if(audio.paused || audio.ended || !s) return;
+  acc++;
+  const st = stats.songs[s.id] || (stats.songs[s.id] = {t:s.title, p:0, m:0});
+  st.t = s.title; st.m += 1000;
+  if(!counted && acc >= 30){ counted = true; st.p++; }   // a "play" = 30s listened, like Spotify
+  const d = dayKey(); stats.days[d] = (stats.days[d] || 0) + 1000;
+  if(++tick % 5 === 0) LS.set("beatlog", stats);
+  if(audio.duration){ const sk = $("#seek"); sk.max = Math.floor(audio.duration); sk.value = Math.floor(audio.currentTime); }
+  if(tab === 1) renderStats();
+}, 1000);
+addEventListener("pagehide", () => LS.set("beatlog", stats));
+document.addEventListener("visibilitychange", () => { if(document.hidden) LS.set("beatlog", stats); });
+
+/* ---------- screens ---------- */
+function renderList(){
+  if(tab !== 0) return;
+  const main = $("#main");
+  const keep = main.querySelector("input[type=text]") ? true : false;
+  if(!songs.length){
+    main.innerHTML = '<div class="empty">No songs yet.<br>Tap <b style="color:#ffd600">+ Add songs</b>, open Downloads or Google Files, and select your music (you can pick many at once).</div>';
+    return;
+  }
+  shown = query ? songs.filter(s => s.title.toLowerCase().includes(query.toLowerCase())) : songs;
+  const rows = shown.map((s,i) =>
+    '<div class="row' + (s.id === cur ? " act" : "") + '" data-i="' + i + '"><div class="t">' + esc(s.title) +
+    '</div><button class="x" data-d="' + i + '" aria-label="Remove">×</button></div>').join("");
+  if(!keep){
+    main.innerHTML = '<input type="text" id="q" placeholder="Search songs" value="' + esc(query) + '">' +
+      '<button class="shuf" id="shufAll">🔀 Shuffle play all (' + songs.length + ')</button><div id="rows"></div>';
+    $("#q").oninput = e => { query = e.target.value; renderList(); };
+    $("#shufAll").onclick = () => { shuffle = true; $("#bShuf").className = "on"; play(songs, Math.floor(Math.random()*songs.length)); };
+    $("#rows").onclick = async e => {
+      const d = e.target.closest("[data-d]");
+      if(d){
+        const s = shown[+d.dataset.d];
+        if(s.id === cur){ audio.pause(); }
+        songs = songs.filter(x => x.id !== s.id);
+        try { await tx("readwrite", st => st.delete(s.id)); } catch(err){}
+        renderList(); return;
+      }
+      const r = e.target.closest(".row"); if(r) play(shown, +r.dataset.i);
+    };
+  }
+  $("#shufAll").textContent = "🔀 Shuffle play all (" + songs.length + ")";
+  $("#rows").innerHTML = rows || '<div class="empty">No match.</div>';
+}
+
+function streak(){
+  const d = new Date(); let n = 0;
+  if(!stats.days[d.toLocaleDateString("en-CA")]) d.setDate(d.getDate()-1);
+  while(stats.days[d.toLocaleDateString("en-CA")]){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function renderStats(){
+  const today = Math.floor((stats.days[dayKey()] || 0) / 60000);
+  const total = Math.floor(Object.values(stats.days).reduce((a,b) => a+b, 0) / 60000);
+  const sk = streak();
+  const top = Object.values(stats.songs).filter(s => s.p > 0)
+    .sort((a,b) => b.p - a.p || b.m - a.m).slice(0, 7);
+  const max = top.length ? top[0].p : 1;
+  $("#main").innerHTML =
+    '<div class="hero"><small>LISTENED TODAY</small><b>' + today + ' min</b></div>' +
+    '<div class="two"><div class="box"><small>Total</small><b>' + total + ' min</b></div>' +
+    '<div class="box"><small>Streak</small><b>🔥 ' + sk + ' day' + (sk === 1 ? "" : "s") + '</b></div></div>' +
+    '<h2>Your Top 7</h2>' +
+    (top.length ? top.map((s,i) =>
+      '<div class="top"><div class="h"><div class="n">' + (i+1) + '</div><div class="m"><div>' + esc(s.t) +
+      '</div><div>' + Math.floor(s.m/60000) + ' min listened</div></div><div class="c">' + s.p + '×</div></div>' +
+      '<div class="bar"><i style="width:' + Math.round(s.p/max*100) + '%"></i></div></div>').join("")
+      : '<div class="empty">Listen to a song for 30 seconds and your chart starts here.</div>');
+}
+function setTab(n){
+  tab = n; $("#t0").className = n === 0 ? "on" : ""; $("#t1").className = n === 1 ? "on" : "";
+  $("#main").innerHTML = ""; n === 0 ? renderList() : renderStats();
+}
+$("#t0").onclick = () => setTab(0); $("#t1").onclick = () => setTab(1);
+
+/* ---------- add songs ---------- */
+$("#addBtn").onclick = () => $("#file").click();
+$("#file").onchange = async e => {
+  for(const f of e.target.files){
+    const id = f.name + "|" + f.size;
+    if(songs.some(s => s.id === id)) continue;
+    const rec = {id, title: f.name.replace(/\.[^.]+$/, ""), blob: f};
+    try { await tx("readwrite", st => st.put(rec)); } catch(err){}
+    songs.push(rec);
+  }
+  sortSongs(); e.target.value = "";
+  if(tab !== 0) setTab(0); else { $("#main").innerHTML = ""; renderList(); }
+};
+
+/* ---------- start ---------- */
+(async () => {
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
+  try { songs = (await tx("readonly", st => st.getAll())) || []; } catch(e){ songs = []; }
+  sortSongs(); renderList();
+})();
+if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+</script>
+</body>
+</html>
